@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galileo Galilei — L'Uomo, lo Scienziato, il Mito</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --bg2: #ede6d8;
+    --bg3: #e3d9c8;
+    --gold: #8b5e0a;
+    --gold-light: #a97212;
+    --gold-pale: #6b4208;
+    --cream: #2d1f08;
+    --amber: #c89440;
+    --red-church: #8b1a1a;
+    --ink: #1a1008;
+    --text: #3a2c1a;
+    --text-dim: #7a6a50;
+    --accent: #2e6070;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* TEXTURE BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(139,94,10,0.18) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 70%, rgba(139,94,10,0.12) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 20%, rgba(139,94,10,0.15) 0%, transparent 100%),
+      radial-gradient(2px 2px at 40% 80%, rgba(139,94,10,0.10) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 60%, rgba(139,94,10,0.14) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 50%, rgba(139,94,10,0.12) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 10%, rgba(139,94,10,0.18) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 90%, rgba(139,94,10,0.10) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 50%, rgba(139,94,10,0.13) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 85%, rgba(139,94,10,0.15) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 80px 20px 60px;
+    background: linear-gradient(180deg, #d4b882 0%, #e8d9bc 60%, var(--bg) 100%);
+    border-bottom: 2px solid rgba(139,94,10,0.3);
+    overflow: hidden;
+  }
+
+  .header-ornament {
+    font-size: 60px;
+    margin-bottom: 20px;
+    display: block;
+    animation: spin-slow 30s linear infinite;
+    filter: drop-shadow(0 2px 8px rgba(139,94,10,0.4));
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    color: #3a1f00;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-shadow: 0 2px 8px rgba(139,94,10,0.2);
+  }
+
+  header .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: #7a4d10;
+    margin-top: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  header .dates {
+    font-size: 0.95rem;
+    color: #9a7840;
+    margin-top: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,240,232,0.97);
+    border-bottom: 2px solid rgba(139,94,10,0.2);
+    padding: 0 10px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 12px rgba(139,94,10,0.08);
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    justify-content: center;
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  nav ul li button {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 12px;
+    cursor: pointer;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  nav ul li button:hover,
+  nav ul li button.active {
+    color: var(--gold);
+  }
+
+  nav ul li button.active {
+    border-bottom: 2px solid var(--gold);
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TYPOGRAPHY */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: #3a1f00;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #7a4d10;
+    margin: 36px 0 14px;
+    font-style: italic;
+  }
+
+  h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--gold);
+    margin: 24px 0 10px;
+  }
+
+  p { margin-bottom: 18px; color: var(--text); }
+
+  .lead {
+    font-size: 1.15rem;
+    color: #3a2c1a;
+    font-style: italic;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+    margin-bottom: 30px;
+  }
+
+  .section-divider {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin: 40px 0;
+    letter-spacing: 0.5em;
+    opacity: 0.5;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+    border-left: 2px solid rgba(139,94,10,0.25);
+    margin: 30px 0;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -37px;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(139,94,10,0.3);
+  }
+
+  .timeline-year {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .timeline-text { color: var(--text); font-size: 0.98rem; }
+
+  /* CALLOUT BOXES */
+  .box {
+    background: rgba(139,94,10,0.05);
+    border: 1px solid rgba(139,94,10,0.2);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin: 28px 0;
+  }
+
+  .box-church {
+    background: rgba(139,26,26,0.06);
+    border-color: rgba(139,26,26,0.3);
+    border-left: 4px solid var(--red-church);
+  }
+
+  .box-church h4 { color: #8b1a1a; }
+
+  .box-discovery {
+    background: rgba(46,96,112,0.07);
+    border-color: rgba(46,96,112,0.25);
+    border-left: 4px solid var(--accent);
+  }
+
+  .box-discovery h4 { color: #1e5a6e; }
+
+  .box-quote {
+    background: rgba(139,94,10,0.06);
+    border: none;
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+
+  .box-quote .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #2d1a00;
+    line-height: 1.6;
+  }
+
+  .box-quote .quote-attr {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-top: 10px;
+    text-align: right;
+    letter-spacing: 0.05em;
+  }
+
+  /* OPERE CARDS */
+  .opere-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+  }
+
+  .opera-card {
+    background: #fff;
+    border: 1px solid rgba(139,94,10,0.15);
+    border-radius: 6px;
+    padding: 20px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: default;
+    box-shadow: 0 2px 8px rgba(139,94,10,0.06);
+  }
+
+  .opera-card:hover {
+    border-color: rgba(139,94,10,0.35);
+    box-shadow: 0 4px 16px rgba(139,94,10,0.12);
+  }
+
+  .opera-card .opera-year {
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .opera-card .opera-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #2d1a00;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
+  .opera-card p { font-size: 0.92rem; margin-bottom: 0; color: var(--text-dim); }
+
+  /* GLOSSARIO */
+  .glossario-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .glossario-item {
+    background: #fff;
+    border: 1px solid rgba(139,94,10,0.15);
+    padding: 16px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 4px rgba(139,94,10,0.05);
+  }
+
+  .glossario-item:hover { border-color: rgba(139,94,10,0.3); box-shadow: 0 2px 10px rgba(139,94,10,0.1); }
+
+  .glossario-term {
+    font-family: 'Playfair Display', serif;
+    color: #7a4d10;
+    font-size: 1.05rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .glossario-term .arrow { transition: transform 0.2s; font-size: 0.8rem; color: var(--text-dim); }
+  .glossario-item.open .arrow { transform: rotate(90deg); }
+
+  .glossario-def {
+    display: none;
+    padding-top: 12px;
+    color: var(--text);
+    font-size: 0.96rem;
+    line-height: 1.7;
+    border-top: 1px solid rgba(139,94,10,0.12);
+    margin-top: 12px;
+  }
+
+  .glossario-item.open .glossario-def { display: block; }
+
+  /* QUIZ */
+  .quiz-container { max-width: 760px; margin: 0 auto; }
+
+  .quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .quiz-progress-bar {
+    flex: 1;
+    height: 5px;
+    background: rgba(139,94,10,0.12);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #c89440);
+    transition: width 0.4s ease;
+    border-radius: 3px;
+  }
+
+  .quiz-progress-text {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .quiz-question-card {
+    background: #fff;
+    border: 1px solid rgba(139,94,10,0.18);
+    border-radius: 8px;
+    padding: 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 16px rgba(139,94,10,0.08);
+  }
+
+  .quiz-q-number {
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .quiz-q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: #2d1a00;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .quiz-options { display: grid; gap: 10px; }
+
+  .quiz-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #faf7f2;
+    border: 1px solid rgba(139,94,10,0.15);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    color: var(--text);
+    text-align: left;
+    width: 100%;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: rgba(139,94,10,0.4);
+    background: rgba(139,94,10,0.06);
+  }
+
+  .quiz-option .opt-letter {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(139,94,10,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+  }
+
+  .quiz-option.correct {
+    border-color: #2e7d3e;
+    background: rgba(46,125,62,0.08);
+  }
+
+  .quiz-option.correct .opt-letter {
+    background: #2e7d3e;
+    color: white;
+  }
+
+  .quiz-option.wrong {
+    border-color: #a02020;
+    background: rgba(160,32,32,0.07);
+    opacity: 0.8;
+  }
+
+  .quiz-option.wrong .opt-letter {
+    background: #a02020;
+    color: white;
+  }
+
+  .quiz-option:disabled { cursor: default; }
+
+  .quiz-explanation {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: rgba(139,94,10,0.07);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    font-size: 0.95rem;
+    color: var(--text);
+    display: none;
+  }
+
+  .quiz-explanation.visible { display: block; animation: fadeIn 0.3s ease; }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--gold);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    letter-spacing: 0.03em;
+    margin-top: 16px;
+  }
+
+  .btn:hover { background: #7a4d0a; }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+  }
+
+  .btn-outline:hover { background: rgba(139,94,10,0.08); color: var(--gold); }
+
+  .quiz-result {
+    text-align: center;
+    padding: 50px 20px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .quiz-result .score-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .quiz-result .score-label {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+  }
+
+  .quiz-result .result-msg {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: #3a1f00;
+    max-width: 500px;
+    margin: 0 auto 30px;
+  }
+
+  /* POETRY / MARINO section */
+  .verse-block {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: #2d1a00;
+    line-height: 2;
+    padding: 28px 34px;
+    background: #fffbf4;
+    border: 1px solid rgba(139,94,10,0.2);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    margin: 20px 0;
+  }
+
+  .paraphrase-block {
+    font-size: 0.98rem;
+    color: var(--text);
+    padding: 20px 24px;
+    background: rgba(139,94,10,0.04);
+    border-left: 2px dashed rgba(139,94,10,0.3);
+    margin: 16px 0;
+    line-height: 1.8;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* BRECHT section */
+  .brecht-tag {
+    display: inline-block;
+    background: rgba(139,26,26,0.1);
+    border: 1px solid rgba(139,26,26,0.3);
+    color: #8b1a1a;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+
+  .scene-card {
+    border: 1px solid rgba(139,94,10,0.15);
+    border-radius: 6px;
+    padding: 22px;
+    margin-bottom: 16px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(139,94,10,0.05);
+  }
+
+  .scene-card h4 { margin-top: 0; }
+
+  /* TEMI chips */
+  .tema-chip {
+    display: inline-block;
+    background: rgba(139,94,10,0.09);
+    border: 1px solid rgba(139,94,10,0.22);
+    color: #7a4d10;
+    font-size: 0.82rem;
+    padding: 5px 13px;
+    border-radius: 20px;
+    margin: 4px 3px;
+    letter-spacing: 0.04em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav ul li button { font-size: 0.75rem; padding: 12px 8px; }
+    main { padding: 40px 16px 80px; }
+    .quiz-question-card { padding: 20px; }
+    .opere-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Abiura highlight */
+  .abiura-box {
+    background: rgba(139,26,26,0.06);
+    border: 1px solid rgba(139,26,26,0.25);
+    border-radius: 4px;
+    padding: 28px;
+    margin: 28px 0;
+    position: relative;
+  }
+
+  .abiura-box::before {
+    content: '✝';
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    background: var(--bg);
+    padding: 0 8px;
+    color: rgba(139,26,26,0.6);
+    font-size: 1.2rem;
+  }
+
+  .score-bar { display: flex; gap: 4px; justify-content: center; margin: 20px 0; }
+  .score-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: rgba(139,94,10,0.15);
+    transition: background 0.3s;
+  }
+  .score-dot.correct { background: #2e7d3e; }
+  .score-dot.wrong { background: #a02020; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-ornament">✦</span>
+  <h1>Galileo Galilei</h1>
+  <div class="subtitle">L'Uomo, lo Scienziato, il Mito</div>
+  <div class="dates">Pisa, 1564 — Arcetri, 1642</div>
+</header>
+
+<nav>
+  <ul>
+    <li><button class="active" onclick="showSection('vita')">Vita</button></li>
+    <li><button onclick="showSection('chiesa')">Chiesa & Abiura</button></li>
+    <li><button onclick="showSection('opere')">Opere</button></li>
+    <li><button onclick="showSection('temi')">Temi Chiave</button></li>
+    <li><button onclick="showSection('marino')">Marino & l'Adone</button></li>
+    <li><button onclick="showSection('brecht')">Brecht</button></li>
+    <li><button onclick="showSection('glossario')">Glossario</button></li>
+    <li><button onclick="showSection('quiz')">Quiz</button></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- VITA -->
+<section id="vita" class="section active">
+  <h2>La Vita</h2>
+  <p class="lead">Galileo Galilei nacque a Pisa il 15 febbraio 1564, stesso anno della morte di Michelangelo e della nascita di Shakespeare — come se l'universo avesse voluto concentrare il genio in un unico istante.</p>
+
+  <p>Figlio di Vincenzo Galilei, musicista e teorico della musica, e di Giulia Ammannati, crebbe in un ambiente intellettualmente vivace che lo spinse a sfidare le autorità tradizionali con rigore razionale. Studiò medicina a Pisa per volere del padre, ma presto il suo interesse si spostò sulla matematica e la filosofia naturale.</p>
+
+  <h3>La formazione e i primi anni</h3>
+  <p>Già nel 1583, durante la sua permanenza a Pisa, si narra che Galileo osservasse l'oscillazione di un lampadario nella cattedrale, intuendo l'isocronismo del pendolo. Nel 1589 ottenne la cattedra di matematica all'Università di Pisa, dove condusse i famosi esperimenti sulla caduta dei gravi — mettendo in discussione l'autorità di Aristotele.</p>
+
+  <div class="box-quote box">
+    <div class="quote-text">"La filosofia è scritta in questo grandissimo libro che continuamente ci sta aperto innanzi a gli occhi (io dico l'universo), ma non si può intendere se prima non s'impara a intender la lingua, e conoscer i caratteri, ne' quali è scritto. Egli è scritto in lingua matematica."</div>
+    <div class="quote-attr">— Galileo, <em>Il Saggiatore</em> (1623)</div>
+  </div>
+
+  <h3>Padova: gli anni fecondi (1592–1610)</h3>
+  <p>Nel 1592 Galileo si trasferì all'Università di Padova — allora tra le più libere d'Europa, nella Repubblica di Venezia — dove rimase diciotto anni che definì egli stesso i più felici della sua vita. In questo periodo nacquero i suoi figli con Marina Gamba: Virginia, Livia e Vincenzo. Virginia, diventata suora col nome di Maria Celeste, intrattenne con il padre una commovente corrispondenza.</p>
+
+  <p>A Padova Galileo insegnò matematica, astronomia e meccanica. Costruì strumenti scientifici, tra cui il compasso geometrico e militare. Soprattutto, dal 1609 in poi, perfezionò il telescopio e lo puntò verso il cielo, cambiando per sempre la nostra visione dell'universo.</p>
+
+  <h3>Il Sidereus Nuncius e la gloria</h3>
+  <p>Nel 1610 pubblicò il <em>Sidereus Nuncius</em> ("Messaggero stellare"), un'opera che annunciava scoperte straordinarie: la superficie irregolare della Luna, le stelle della Via Lattea, e soprattutto i quattro satelliti di Giove, che chiamò "Astri Medicei" in onore dei suoi futuri mecenati. Fu una rivoluzione: se corpi celesti ruotavano attorno a Giove e non alla Terra, il sistema geocentrico aristotelico-tolemaico crollava.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">1564</div>
+      <div class="timeline-text">Nasce a Pisa il 15 febbraio. Stessa data di nascita di Michelangelo Buonarroti (morte), stesso anno di nascita di Shakespeare.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1589</div>
+      <div class="timeline-text">Cattedra di matematica a Pisa. Esperimenti sulla caduta dei gravi dal campanile (la storia è probabilmente leggendaria ma simbolicamente vera).</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1592–1610</div>
+      <div class="timeline-text">Anni di Padova: libertà intellettuale, scoperte meccaniche, nascita dei figli.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1609</div>
+      <div class="timeline-text">Perfeziona il telescopio e compie le prime osservazioni sistematiche del cielo.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1610</div>
+      <div class="timeline-text">Pubblica il <em>Sidereus Nuncius</em>. Diventa primo matematico e filosofo del Granduca di Toscana.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1615–1616</div>
+      <div class="timeline-text">Prima indagine dell'Inquisizione. Ammonizione privata. L'eliocentrismo dichiarato contrario alle Scritture.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1623</div>
+      <div class="timeline-text">Pubblica <em>Il Saggiatore</em>. Salita al soglio pontificio dell'amico Maffeo Barberini (Urbano VIII): speranza di maggiore apertura.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1632</div>
+      <div class="timeline-text">Pubblica il <em>Dialogo sopra i due massimi sistemi del mondo</em>.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1633</div>
+      <div class="timeline-text">Processo e abiura davanti all'Inquisizione. Condannato agli arresti domiciliari.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1638</div>
+      <div class="timeline-text">Pubblica i <em>Discorsi e dimostrazioni matematiche</em>, ormai cieco. L'opera esce in Olanda, fuori dalla censura.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1642</div>
+      <div class="timeline-text">Muore ad Arcetri l'8 gennaio. Newton nascerà lo stesso anno.</div>
+    </div>
+  </div>
+
+  <h3>Gli ultimi anni ad Arcetri</h3>
+  <p>Dopo l'abiura del 1633, Galileo fu costretto a vivere nella sua villa di Arcetri, vicino al convento dove si trovava la figlia Virginia. Privato della libertà ma non della mente, continuò a lavorare. Perse la figlia amata nel 1634, poi la vista nel 1638. Ciononostante, dettò ai discepoli (tra cui Evangelista Torricelli e Vincenzo Viviani) i suoi ultimi capolavori. Morì l'8 gennaio 1642.</p>
+</section>
+
+<!-- CHIESA & ABIURA -->
+<section id="chiesa" class="section">
+  <h2>Galileo e la Chiesa</h2>
+  <p class="lead">Il conflitto tra Galileo e la Chiesa cattolica è uno degli episodi più drammatici nella storia del pensiero occidentale — un confronto tra autorità rivelata e metodo sperimentale che ridefinì i confini del sapere.</p>
+
+  <h3>Le radici del conflitto</h3>
+  <p>Il problema non era semplicemente astronomico: era teologico e politico. La teoria copernicana metteva in discussione passi biblici (Giosuè che ordina al Sole di fermarsi; i Salmi che descrivono la Terra immobile al centro dell'universo). Per la Chiesa post-tridentina, impegnata nella Controriforma, ammettere un errore nell'interpretazione delle Scritture avrebbe significato aprire crepe pericolose nell'edificio dogmatico.</p>
+
+  <div class="box box-church">
+    <h4>La posizione della Chiesa</h4>
+    <p>La Chiesa non era monoliticamente oscurantista: molti ecclesiastici erano affascinati dalle scoperte di Galileo. Il cardinale Barberini (futuro Urbano VIII) era amico personale di Galileo. Il problema era istituzionale: il Concilio di Trento (1545–1563) aveva stabilito che l'interpretazione delle Scritture spettava esclusivamente alla Chiesa, e il decreto non ammetteva eccezioni.</p>
+  </div>
+
+  <h3>La lettera a Cristina di Lorena (1615)</h3>
+  <p>In questo documento fondamentale, Galileo elaborò una propria teoria ermeneutica: le Scritture parlano di salvezza, non di astronomia. "L'intenzione dello Spirito Santo è di insegnarci come si vada al cielo, non come vada il cielo." Galileo proponeva una separazione dei campi: alla scienza il mondo fisico, alla teologia la salvezza dell'anima. Era una posizione moderna — e pericolosa.</p>
+
+  <div class="box-quote box">
+    <div class="quote-text">"L'intenzione dello Spirito Santo essere d'insegnarci come si vadia al cielo e non come vadia il cielo."</div>
+    <div class="quote-attr">— Galileo, <em>Lettera a Cristina di Lorena</em> (1615)</div>
+  </div>
+
+  <h3>Il primo processo (1615–1616)</h3>
+  <p>Nel 1615 il domenicano Tommaso Caccini denunciò Galileo all'Inquisizione. L'anno seguente, nel febbraio 1616, la congregazione dell'Indice dichiarò l'eliocentrismo "formalmente eretico". Galileo fu convocato dal cardinale Bellarmino e ammonito privatamente: poteva discutere del sistema copernicano come ipotesi matematica, non come realtà fisica. Accettò, almeno formalmente.</p>
+
+  <h3>Il Dialogo e la svolta (1632)</h3>
+  <p>Con l'elezione di Urbano VIII (1623), Galileo pensò di avere più spazio. Ottenne il permesso di scrivere il <em>Dialogo</em>, con la condizione di presentare le due tesi (geostatica e eliocentrica) in modo equilibrato. Ma il libro era apertamente copernicano, e la voce del geocentrico — Simplicio — sembrava ridicolizzare le posizioni del Papa. Urbano VIII, furioso, ordinò il processo.</p>
+
+  <div class="abiura-box">
+    <h4 style="color:#8b1a1a; font-family:'Playfair Display',serif; margin-bottom:12px;">L'Abiura — 22 giugno 1633</h4>
+    <p>Il processo si tenne tra aprile e giugno 1633. Galileo, settantenne e malato, fu minacciato di tortura e costretto ad abiurare. Il 22 giugno 1633, nella basilica di Santa Maria sopra Minerva a Roma, inginocchiato davanti ai giudici, pronunciò la formula dell'abiura.</p>
+    <div class="box-quote box" style="margin-top:16px;">
+      <div class="quote-text">"Io Galileo Galilei […] con cuore sincero e fede non finta, abiuro, maledico e detesto i suddetti errori ed eresie."</div>
+      <div class="quote-attr">— Formula dell'abiura di Galileo, 22 giugno 1633</div>
+    </div>
+    <p style="margin-top:14px; color: var(--text-dim); font-style: italic; font-size:0.95rem;">La leggenda vuole che dopo l'abiura Galileo abbia sussurrato "E pur si muove" — <em>Eppur si muove</em>. È quasi certamente apocrifa, ma esprime perfettamente la resistenza interiore di un uomo che poteva essere costretto al silenzio, non alla rinuncia alla verità.</p>
+  </div>
+
+  <h3>Teologia e scienza: una frattura epocale</h3>
+  <p>Il caso Galileo non fu solo uno scontro personale: fu il momento in cui la scienza moderna rivendicò la propria autonomia metodologica. Galileo sosteneva che la conoscenza del mondo fisico debba basarsi su osservazione, esperimento e matematica — non sull'autorità dei testi antichi o sacri. Questa affermazione era rivoluzionaria.</p>
+
+  <p>La Chiesa non riabilitò ufficialmente Galileo fino al 1992, quando Papa Giovanni Paolo II, a conclusione di una commissione di studio, dichiarò che i teologi dell'epoca avevano sbagliato nel condannare lo scienziato.</p>
+
+  <div class="box">
+    <h4>Riabilitazione (1992)</h4>
+    <p>Il 31 ottobre 1992, Giovanni Paolo II affermò che il processo a Galileo era stato "un tragico errore reciproco" e che "la scienza e la fede sono diverse vie per giungere alla verità". Una riconciliazione simbolica, arrivata 359 anni dopo l'abiura.</p>
+  </div>
+</section>
+
+<!-- OPERE -->
+<section id="opere" class="section">
+  <h2>Le Opere Principali</h2>
+  <p class="lead">Galileo fu scrittore straordinario oltre che scienziato. Scelse deliberatamente il volgare italiano (non il latino accademico) per raggiungere un pubblico più ampio — una scelta democratica e rivoluzionaria che fa di lui anche un padre della prosa scientifica italiana.</p>
+
+  <div class="opere-grid">
+    <div class="opera-card">
+      <div class="opera-year">1610</div>
+      <div class="opera-title">Sidereus Nuncius</div>
+      <p>Breve ma esplosivo trattato in latino. Annuncia le scoperte telescopiche: luna montuosa, Via Lattea stellare, quattro lune di Giove. Cambia la cosmologia in settimane.</p>
+    </div>
+    <div class="opera-card">
+      <div class="opera-year">1612</div>
+      <div class="opera-title">Istoria e dimostrazioni intorno alle macchie solari</div>
+      <p>Galileo descrive le macchie del Sole, dimostrando che i corpi celesti non sono perfetti e immutabili come voleva Aristotele. Contro il gesuita Scheiner, che le attribuiva a pianeti.</p>
+    </div>
+    <div class="opera-card">
+      <div class="opera-year">1623</div>
+      <div class="opera-title">Il Saggiatore</div>
+      <p>Opera polemica e brillante: Galileo difende la sua priorità nella scoperta delle comete. Contiene la celebre metafora del "libro della natura" scritto in caratteri matematici.</p>
+    </div>
+    <div class="opera-card" style="border-color:rgba(139,94,10,0.4); box-shadow: 0 4px 20px rgba(139,94,10,0.15); cursor:pointer;" onclick="scrollToDialogo()">
+      <div class="opera-year" style="color:#8b5e0a; font-weight:700;">1632 — Capolavoro</div>
+      <div class="opera-title">Dialogo sopra i due massimi sistemi del mondo</div>
+      <p>L'opera più importante e controversa. In forma di dialogo, confronta il sistema copernicano con quello tolemaico. Causa immediata del processo del 1633.</p>
+      <div style="margin-top:10px; display:inline-block; padding:5px 14px; background:rgba(139,94,10,0.1); border:1px solid rgba(139,94,10,0.3); border-radius:20px; font-size:0.82rem; color:var(--gold); font-family:'Playfair Display',serif; font-style:italic; cursor:pointer;">↓ Leggi l'approfondimento</div>
+    </div>
+    <div class="opera-card">
+      <div class="opera-year">1638</div>
+      <div class="opera-title">Discorsi e dimostrazioni matematiche intorno a due nuove scienze</div>
+      <p>Opera della maturità, pubblicata clandestinamente in Olanda. Fonda la scienza della resistenza dei materiali e della cinematica. Anticipa Newton. Scritta mentre era cieco e agli arresti.</p>
+    </div>
+    <div class="opera-card" style="border-color:rgba(46,96,112,0.35); box-shadow: 0 4px 20px rgba(46,96,112,0.12); cursor:pointer;" onclick="scrollToCastelli()">
+      <div class="opera-year" style="color:#2e6070; font-weight:700;">1613 — Lettera seminale</div>
+      <div class="opera-title">Lettera a Benedetto Castelli</div>
+      <p>Prima formulazione del rapporto scienza-Scrittura. Galileo scrive all'allievo benedettino per rispondere agli attacchi teologici. Il cuore del problema: il passo di Giosuè e il "sole fermati".</p>
+      <div style="margin-top:10px; display:inline-block; padding:5px 14px; background:rgba(46,96,112,0.09); border:1px solid rgba(46,96,112,0.28); border-radius:20px; font-size:0.82rem; color:#2e6070; font-family:'Playfair Display',serif; font-style:italic; cursor:pointer;">↓ Leggi l'approfondimento</div>
+    </div>
+    <div class="opera-card">
+      <div class="opera-year">1615 (postumo)</div>
+      <div class="opera-title">Lettera a Cristina di Lorena</div>
+      <p>Documento fondamentale sul rapporto scienza-fede. Galileo amplia e sistematizza le idee della Lettera a Castelli: la Bibbia insegna la salvezza, non la fisica. Un manifesto della modernità intellettuale.</p>
+    </div>
+  </div>
+
+  <!-- DIALOGO: APPROFONDIMENTO ESTESO -->
+  <div id="dialogo-approfondimento" style="margin-top: 50px; padding-top: 40px; border-top: 2px solid rgba(139,94,10,0.2);">
+    <h2 style="margin-bottom:6px;">Il Dialogo sopra i due massimi sistemi del mondo</h2>
+    <div style="font-size:0.85rem; color:var(--text-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:24px;">Firenze, 1632 · Approfondimento</div>
+
+    <p class="lead">Il <em>Dialogo sopra i due massimi sistemi del mondo, Tolemaico e Copernicano</em> è l'opera più celebre e controversa di Galileo. Pubblicata a Firenze nel febbraio 1632 con l'imprimatur ecclesiastico, fu ritirata dalla vendita nel luglio dello stesso anno e costituì la base del processo del 1633. È insieme un'opera scientifica, letteraria e politica.</p>
+
+    <h3>La genesi dell'opera</h3>
+    <p>Galileo cominciò a lavorare al <em>Dialogo</em> negli anni Venti del Seicento, dopo essere riuscito a ottenere dal nuovo papa Urbano VIII (già suo amico Maffeo Barberini) il permesso di trattare il sistema copernicano — a condizione di presentarlo come pura ipotesi matematica, non come verità fisica, e di inserire in apertura e chiusura dell'opera le obiezioni del papa stesso.</p>
+    <p>Galileo rispettò formalmente queste condizioni, ma l'impianto del <em>Dialogo</em> era inequivocabilmente copernicano: il portavoce del geocentrismo, Simplicio, è spesso ridicolizzato; le argomentazioni eliocentrismo sono sistematicamente più solide. Urbano VIII, riconoscendo le sue stesse parole nella bocca del personaggio più debole, si sentì tradito e ordinò il processo.</p>
+
+    <h3>La struttura: quattro giornate</h3>
+    <p>Il <em>Dialogo</em> si svolge nell'arco di quattro giornate fittizie, ambientate in un palazzo veneziano. Ciascuna giornata affronta un tema specifico:</p>
+
+    <div class="box box-discovery">
+      <h4>Prima Giornata — La corruzione della perfezione celeste</h4>
+      <p>Galileo demolisce il pilastro aristotelico dell'immutabilità e perfezione dei cieli. Le osservazioni telescopiche (montagne sulla Luna, macchie solari, nuove stelle) provano che la materia celeste è soggetta a cambiamento proprio come quella terrestre. Non esiste dunque una differenza ontologica tra Terra e corpi celesti: il primo argomento contro il geocentrismo.</p>
+    </div>
+
+    <div class="box box-discovery">
+      <h4>Seconda Giornata — Il moto della Terra</h4>
+      <p>Galileo affronta le obiezioni fisiche tradizionali al moto terrestre: se la Terra si muovesse, una pietra lasciata cadere da una torre non cadrebbe ai piedi della torre ma si sposterebbe verso ovest. La risposta di Galileo è il principio di relatività del moto (anticipazione del principio d'inerzia): il moto condiviso dall'osservatore e dall'oggetto in caduta è invisibile all'osservatore stesso. La famosa immagine della nave in moto: nella cabina, tutto accade come se la nave fosse ferma.</p>
+    </div>
+
+    <div class="box box-discovery">
+      <h4>Terza Giornata — Il sistema copernicano</h4>
+      <p>Galileo espone direttamente le prove a favore dell'eliocentrismo: il moto annuo della Terra intorno al Sole, le fasi di Venere (che avrebbe fasi simili alla Luna solo se orbitasse intorno al Sole), i satelliti di Giove come modello in scala del sistema solare, la retrogradazione dei pianeti spiegata molto più semplicemente con il sistema copernicano che con i complessi epicicli tolemaici.</p>
+    </div>
+
+    <div class="box box-discovery">
+      <h4>Quarta Giornata — Le maree</h4>
+      <p>Galileo propone la sua (errata) spiegazione delle maree come prova del doppio moto terrestre. Sostiene che le maree siano causate dallo sloshing dell'acqua oceánica dovuto alla combinazione del moto di rotazione e rivoluzione della Terra. È l'unica spiegazione scientificamente scorretta del <em>Dialogo</em> (Newton dimostrerà che le maree sono causate dalla gravità lunare), ma Galileo la riteneva la sua prova più forte — tanto che il titolo originale era proprio <em>Dialogo sopra le maree</em>.</p>
+    </div>
+
+    <h3>I tre personaggi</h3>
+
+    <div class="box" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:20px; padding:24px;">
+      <div>
+        <h4 style="color: #2e6070; margin-top:0;">Salviati</h4>
+        <p style="font-size:0.93rem;">Il portavoce di Galileo. Fiorentino, nobile, intellettuale spregiudicato. Conduce il dialogo con autorevolezza e ironia. Il suo nome è quello di un amico reale di Galileo, Filippo Salviati, già morto al momento della stesura. Sostiene la posizione copernicana con argomenti fisici e matematici.</p>
+      </div>
+      <div>
+        <h4 style="color: #5a7a3a; margin-top:0;">Sagredo</h4>
+        <p style="font-size:0.93rem;">L'intellettuale aperto e curioso, moderatore del dibattito. Veneziano, anche lui nome di un amico reale (Giovanni Francesco Sagredo). Non prende posizione aprioristica: ascolta, chiede, si stupisce, e gradualmente viene convinto dalle argomentazioni di Salviati. Rappresenta il lettore ideale di Galileo.</p>
+      </div>
+      <div>
+        <h4 style="color: #8b4a1a; margin-top:0;">Simplicio</h4>
+        <p style="font-size:0.93rem;">Il difensore del sistema aristotelico-tolemaico. Il nome allude sia al filosofo greco Simplicio di Cilicia (commentatore di Aristotele) sia, ironicamente, alla semplicità d'intelletto. Le sue argomentazioni sono sistematicamente più deboli, le sue obiezioni vengono smontate con più facilità. Il Papa riconobbe nelle sue battute le proprie posizioni e si infuriò.</p>
+      </div>
+    </div>
+
+    <h3>Lo stile letterario del Dialogo</h3>
+    <p>Il <em>Dialogo</em> è scritto in italiano volgare toscano — non in latino — con una consapevolezza stilistica altissima. La forma dialogica non è ornamentale: serve a mostrare il processo del ragionamento, le obiezioni e le risposte, l'accumulo progressivo di evidenze. Il ritmo è teatrale, le metafore sono fulminanti, l'ironia è costante.</p>
+
+    <p>Leopardi ammirava la prosa di Galileo come modello di chiarezza ed eleganza. Lo stesso Galileo disse di avere scritto un libro di cui aveva un concetto "tanto alto" da risentirsi se paragonato ad opere minori.</p>
+
+    <div class="box-quote box">
+      <div class="quote-text">"Io ho del mio libro un concetto tanto alto, che reputo mi faccia gran torto chi lo confonde con gli altri."</div>
+      <div class="quote-attr">— Galileo in una lettera privata</div>
+    </div>
+
+    <h3>Il Dialogo come causa del processo</h3>
+    <p>Nonostante l'imprimatur dell'Inquisizione fiorentina e romana, il <em>Dialogo</em> fu bloccato nel luglio 1632 dopo soli cinque mesi di circolazione. Le ragioni furono molteplici: il tono apertamente copernicano dell'opera; la scoperta (o la costruzione ad arte) di un documento del 1616 in cui si sosteneva che Galileo si era impegnato a non sostenere né difendere l'eliocentrismo; la rabbia personale di Urbano VIII per il personaggio di Simplicio.</p>
+
+    <p>Il <em>Dialogo</em> fu messo all'Indice dei libri proibiti nel 1633, dove rimase fino al 1822. Nonostante la condanna, l'opera circolò clandestinamente in tutta Europa e fu tradotta in latino già nel 1635, raggiungendo il pubblico scientifico internazionale.</p>
+
+    <div class="box" style="background:rgba(46,96,112,0.07); border-color:rgba(46,96,112,0.25); border-left:4px solid #2e6070;">
+      <h4 style="color:#2e6070;">Eredità scientifica e letteraria</h4>
+      <p>Il <em>Dialogo</em> influenzò profondamente Newton, che ne lesse la versione latina e sviluppò la meccanica classica a partire dai principi galileiani. Sul piano letterario, la forma dialogica divenne modello per la divulgazione scientifica dei secoli successivi. Fontenelle, nel suo <em>Entretiens sur la pluralité des mondes</em> (1686), si ispira esplicitamente al modello galileiano di rendere accessibile la scienza attraverso il dialogo.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:50px;">Lo stile letterario di Galileo: una nota</h3>
+  <p>Galileo è considerato uno dei padri della prosa scientifica italiana. Il suo stile unisce rigore argomentativo e vivacità retorica, ironia e sapienza polemica. Leopardi lo inserì nella sua celebre antologia di prosatori italiani. Il <em>Dialogo</em> è un'opera letteraria oltre che scientifica: i personaggi hanno voce propria, il ritmo è teatrale, le metafore sono fulminanti.</p>
+
+  <!-- CASTELLI: APPROFONDIMENTO ESTESO -->
+  <div id="castelli-approfondimento" style="margin-top: 60px; padding-top: 40px; border-top: 2px solid rgba(46,96,112,0.25);">
+    <h2 style="margin-bottom:6px; color:#1e4a5a;">La Lettera a Benedetto Castelli</h2>
+    <div style="font-size:0.85rem; color:var(--text-dim); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:24px;">Firenze, 21 dicembre 1613 · Approfondimento</div>
+
+    <p class="lead" style="border-color:#2e6070;">La <em>Lettera a Benedetto Castelli</em>, scritta il 21 dicembre 1613, è il primo documento in cui Galileo affronta sistematicamente il problema del rapporto tra le Scritture e la nuova scienza. Breve ma densa, anticipa di due anni la ben più elaborata <em>Lettera a Cristina di Lorena</em> ed è considerata l'atto di nascita della moderna ermeneutica scientifica della Bibbia.</p>
+
+    <h3 style="color:#2e6070;">Chi era Benedetto Castelli</h3>
+    <p>Benedetto Castelli (1578–1643) era un monaco benedettino e matematico, allievo prediletto di Galileo. Nel 1613 insegnava matematica a Pisa, e frequentava la corte medicea. In una cena a corte, alla presenza della Granduchessa madre Cristina di Lorena, Castelli fu interrogato da alcuni commensali — in particolare dal professor Boscaglia — sulla compatibilità del sistema copernicano con le Scritture. Riferì l'accaduto a Galileo, che rispose con questa lettera fondamentale.</p>
+
+    <h3 style="color:#2e6070;">Il contesto polemico: gli attacchi dal pulpito</h3>
+    <p>Già nel 1612–1613 il domenicano Tommaso Caccini aveva attaccato Galileo dal pulpito di Santa Maria Novella a Firenze, definendo i matematici "nemici della vera religione" e citando il passo di Giosuè come prova che il sistema copernicano era contrario alle Scritture. La lettera a Castelli è la risposta di Galileo a questi attacchi.</p>
+
+    <div class="box box-church">
+      <h4>Il passo di Giosuè: il problema</h4>
+      <p>Il testo chiave era Giosuè 10, 12–13: durante la battaglia di Gabaon, Giosuè chiede a Dio che il Sole si fermi per permettere agli Israeliti di finire la battaglia prima che scendesse la notte. E il Sole si fermò. I teologi tradizionali sostenevano che questo passo provasse il moto del Sole intorno alla Terra ferma: se il Sole si ferma per ordine di Giosuè, è perché normalmente si muove. Ma se la Terra gira (come afferma Copernico), il passo non avrebbe senso.</p>
+      <p style="margin-bottom:0;"><em>"Sole, fermati su Gabaon, e tu, luna, sulla valle di Aialon! E il sole si fermò e la luna rimase immobile, finché il popolo non ebbe tratto vendetta dai suoi nemici."</em> — Giosuè 10, 12–13</p>
+    </div>
+
+    <h3 style="color:#2e6070;">L'argomentazione di Galileo: tre principi fondamentali</h3>
+
+    <div class="box box-discovery">
+      <h4>Primo principio — Le Scritture non possono errare, ma i loro interpreti sì</h4>
+      <p>Galileo afferma la propria fede nella verità assoluta delle Scritture. Ma le Scritture sono state scritte per essere comprensibili a tutti, compresi gli ignoranti, e quindi si esprimono spesso in modo accomodato al senso comune, non in senso letteralmente scientifico. Il problema non è la Bibbia, ma chi la interpreta male, applicandola a questioni di fisica naturale per le quali non era destinata.</p>
+    </div>
+
+    <div class="box box-discovery">
+      <h4>Secondo principio — Due libri: la Natura e la Scrittura</h4>
+      <p>Dio si è rivelato in due modi: attraverso le Scritture e attraverso la Natura. Entrambi i "libri" sono veritieri, ma rispondono a domande diverse. Le Scritture insegnano la fede e la salvezza eterna; la Natura rivela i meccanismi del mondo fisico attraverso l'osservazione e la matematica. I due libri non possono contraddirsi, perché hanno lo stesso autore — ma devono essere letti con strumenti diversi.</p>
+    </div>
+
+    <div class="box box-discovery">
+      <h4>Terzo principio — La priorità dell'evidenza naturale nelle questioni fisiche</h4>
+      <p>Quando una verità fisica è dimostrata con certezza dall'esperienza sensata e dalla dimostrazione necessaria, i teologi devono cercare un'interpretazione delle Scritture compatibile con essa — non il contrario. Non è l'astronomia a doversi piegare alla teologia, ma l'esegesi biblica a doversi adeguare alle certezze fisiche dimostrate.</p>
+    </div>
+
+    <div class="box-quote box">
+      <div class="quote-text">"Procedendo di pari, anzi con maggior riverenza verso le Sacre Lettere, affermo che, circa i discorsi naturali, la scrittura deve essere posta nell'ultimo luogo."</div>
+      <div class="quote-attr">— Galileo, <em>Lettera a Benedetto Castelli</em>, 1613</div>
+    </div>
+
+    <h3 style="color:#2e6070;">Il caso Giosuè: la risposta galileiana al "sole fermati"</h3>
+    <p>Il cuore dell'argomentazione riguarda proprio il passo di Giosuè. Galileo affronta la questione con una mossa argomentativa originale e audace: il passo di Giosuè, se letto letteralmente, è anzi <em>più compatibile</em> con il sistema copernicano che con quello tolemaico.</p>
+
+    <div class="abiura-box" style="background:rgba(46,96,112,0.06); border-color:rgba(46,96,112,0.25);">
+      <div style="content:'☀'; position:absolute; top:-12px; left:24px; background:var(--bg); padding:0 8px; color:rgba(46,96,112,0.6); font-size:1.2rem;">☀</div>
+      <h4 style="color:#1e5a6e; font-family:'Playfair Display',serif; margin-bottom:14px;">L'argomento galileiano sul passo di Giosuè</h4>
+      <p><strong>Il problema con la lettura tolemaica:</strong> Nel sistema di Tolomeo, il Sole si muove grazie al <em>Primo Mobile</em> (la sfera esterna che trascina con sé tutti i pianeti nella rotazione quotidiana). Se Giosuè avesse fermato solo il Sole, avrebbero continuato a muoversi tutte le altre sfere, compresi gli altri pianeti e le stelle — e il giorno si sarebbe comunque concluso. Anzi: i fenomeni astronomici sarebbero stati sconvolti in modo caotico.</p>
+      <p><strong>La soluzione copernicana:</strong> Nel sistema copernicano, il Sole è il <em>motore dell'intero sistema solare</em>. Il Sole non si limita a irradiare luce: Galileo (seguendo Copernico e anticipando una certa fisica solare poi ridiscussa) pensava che il Sole fosse la sorgente del moto planetario attraverso la sua rotazione. Fermando il Sole, Giosuè avrebbe fermato l'intero meccanismo cosmico — e con esso, il moto della Terra. Il giorno si sarebbe davvero allungato come racconta il testo sacro.</p>
+      <p style="margin-bottom:0;"><strong>Conclusione galileiana:</strong> La lettura letterale di Giosuè è dunque più coerente con Copernico che con Tolomeo. La Scrittura, anche interpretata alla lettera, non contraddice la nuova astronomia — contraddice invece il sistema tradizionale che i teologi vogliono difendere con essa.</p>
+    </div>
+
+    <h3 style="color:#2e6070;">L'argomento del linguaggio "accomodato"</h3>
+    <p>Galileo introduce poi un secondo argomento, di carattere ermeneutico. Le Scritture si esprimono spesso in modo "accomodato" — adattato alla comprensione del popolo, non alla precisione scientifica. Quando la Bibbia dice che "Dio si pentì" o che "Dio si adiò", nessuno pensa che Dio abbia emozioni umane: si capisce che il testo usa un linguaggio antropomorfico per rendersi comprensibile. Allo stesso modo, quando la Bibbia dice che "il Sole sorse" o che "il Sole tramontò", non si deve intendere che il Sole si muova letteralmente: è il linguaggio comune dei fenomeni osservabili, non un'affermazione astronomica.</p>
+
+    <div class="box-quote box">
+      <div class="quote-text">"La Scrittura Sacra non può mai mentire o errare, […] nondimeno i suoi decreti, per accomodarsi all'intendimento di tutti, aver bisogno talvolta di una copertura, nascondendo il vero senso sotto parole di significato diverso."</div>
+      <div class="quote-attr">— Galileo, <em>Lettera a Benedetto Castelli</em>, 1613</div>
+    </div>
+
+    <h3 style="color:#2e6070;">La fortuna e le conseguenze della lettera</h3>
+    <p>La lettera fu copiata e diffusa ampiamente, anche al di là delle intenzioni di Galileo. Nel 1615, il frate domenicano Niccolò Lorini ne inviò una copia — forse alterata — al Sant'Uffizio di Roma come prova delle posizioni ereticali di Galileo. La lettera divenne così uno dei documenti del primo procedimento inquisitoriale contro Galileo (1615–1616).</p>
+    <p>Le idee della Lettera a Castelli confluirono e si svilupparono nella ben più lunga <em>Lettera a Cristina di Lorena</em> (1615), che Galileo scrisse quando capì che la polemica stava diventando pericolosa. Entrambe le lettere rimasero inedite durante la vita di Galileo: furono pubblicate per la prima volta nel 1636 a Strasburgo, fuori dalla censura romana.</p>
+
+    <div class="box" style="background:rgba(46,96,112,0.06); border-color:rgba(46,96,112,0.22); border-left:4px solid #2e6070;">
+      <h4 style="color:#1e5a6e;">Confronto: Lettera a Castelli vs. Lettera a Cristina</h4>
+      <p><strong>Lettera a Castelli (1613):</strong> Breve, scritta di getto in risposta a una situazione contingente. Prima formulazione dei principi ermeneutici. Più diretta e meno diplomatica — il che la rese pericolosa.</p>
+      <p style="margin-bottom:0;"><strong>Lettera a Cristina di Lorena (1615):</strong> Lunga, sistematica, rivolta a una principessa potente. Cita i Padri della Chiesa (Agostino in particolare) e i teologi per rafforzare l'argomentazione. Più diplomatica ma non meno radicale nei contenuti. È di fatto un trattato di ermeneutica biblica in chiave scientifica.</p>
+    </div>
+
+    <h3 style="color:#2e6070;">Significato storico e culturale</h3>
+    <p>La <em>Lettera a Castelli</em> è un documento fondativo della modernità intellettuale per almeno tre ragioni. Prima: è il primo testo in cui uno scienziato rivendica formalmente il diritto della scienza di interpretare il mondo naturale senza sottostare all'autorità biblica. Seconda: anticipa di oltre tre secoli le posizioni del Magistero cattolico sull'autonomia della ricerca scientifica (affermate ufficialmente nel XX secolo). Terza: il suo argomento sul passo di Giosuè è un capolavoro di logica: Galileo usa la Scrittura stessa per dimostrare che la Scrittura non supporta il geocentrismo.</p>
+    <p>Sant'Agostino — citato da Galileo come autorità — aveva scritto nel <em>De Genesi ad litteram</em>: bisogna evitare che un non credente veda un cristiano sbagliare grossolanamente su questioni di scienza naturale, perché questo screditerebbe la fede. Galileo riprende questa intuizione agostiniana e ne fa uno strumento di difesa della scienza moderna.</p>
+  </div><!-- end castelli-approfondimento -->
+
+  <h3 style="margin-top:50px;">Lo stile letterario di Galileo: una nota</h3>
+  <p>Galileo è considerato uno dei padri della prosa scientifica italiana. Il suo stile unisce rigore argomentativo e vivacità retorica, ironia e sapienza polemica. Leopardi lo inserì nella sua celebre antologia di prosatori italiani. Il <em>Dialogo</em> è un'opera letteraria oltre che scientifica: i personaggi hanno voce propria, il ritmo è teatrale, le metafore sono fulminanti.</p>
+</section>
+
+<!-- TEMI -->
+<section id="temi" class="section">
+  <h2>Temi Chiave</h2>
+
+  <div style="margin-bottom: 30px;">
+    <span class="tema-chip">Metodo scientifico</span>
+    <span class="tema-chip">Eliocentrismo</span>
+    <span class="tema-chip">Ragione vs autorità</span>
+    <span class="tema-chip">Libertà intellettuale</span>
+    <span class="tema-chip">Matematica come linguaggio</span>
+    <span class="tema-chip">Rivoluzione scientifica</span>
+    <span class="tema-chip">Fede e scienza</span>
+    <span class="tema-chip">Eresia e ortodossia</span>
+  </div>
+
+  <h3>1. Il metodo scientifico sperimentale</h3>
+  <p>La contribuzione più duratura di Galileo non è questa o quella scoperta, ma il <strong style="color:#2d1a00">metodo</strong>: la combinazione di osservazione empirica, ipotesi matematica e verifica sperimentale. Galileo sostituì il sillogismo aristotelico (ragionare da principi astratti) con il ciclo induttivo-deduttivo: si osserva, si misura, si formula una legge matematica, si verifica. Questo è il fondamento della scienza moderna.</p>
+
+  <div class="box box-discovery">
+    <h4>Le scoperte fondamentali</h4>
+    <p><strong>Pendolo e isocronismo</strong> (c. 1583): le oscillazioni di un pendolo hanno sempre lo stesso periodo, indipendentemente dall'ampiezza. Base degli orologi moderni.</p>
+    <p><strong>Caduta dei gravi</strong> (1589): tutti i corpi cadono alla stessa velocità nel vuoto, indipendentemente dalla massa. Contro Aristotele. Lo spazio percorso è proporzionale al quadrato del tempo.</p>
+    <p><strong>Legge d'inerzia</strong>: un corpo in movimento rettilineo uniforme rimane in tale moto se non intervengono forze esterne. Anticipazione di Newton.</p>
+    <p><strong>Telescopio e osservazioni celesti</strong> (1609–1610): montagne sulla Luna, satelliti di Giove, fasi di Venere, macchie solari — prove osservative del copernicanesimo.</p>
+  </div>
+
+  <h3>2. La matematizzazione della natura</h3>
+  <p>Per Galileo il libro della natura è scritto in linguaggio matematico. Questo significa che la realtà fisica ha una struttura quantitativa misurabile, e che la matematica non è solo un'astratta speculazione ma lo strumento privilegiato per comprendere il mondo fisico. È una svolta epistemologica radicale: la qualità aristotelica lascia il posto alla quantità galileiana.</p>
+
+  <h3>3. Ragione contro autorità</h3>
+  <p>Il conflitto con la Chiesa è anche un conflitto epistemologico: chi ha l'ultima parola sulla conoscenza del mondo fisico? Aristotele? La Bibbia? O l'esperienza diretta e la ragione? Galileo risponde: la ragione guidata dall'osservazione. Non per negare Dio, ma per rivendicare l'autonomia della ricerca naturale. È l'atto fondativo della modernità intellettuale europea.</p>
+
+  <h3>4. Fede e scienza: due magisteri?</h3>
+  <p>Galileo anticipò di secoli la teoria dei "due magisteri" (NOMA, Non-Overlapping Magisteria) elaborata nel XX secolo da Stephen Jay Gould: scienza e religione rispondono a domande diverse e non devono interferire l'una con l'altra. Per Galileo, la Bibbia insegna la via della salvezza eterna; la scienza studia i meccanismi del mondo fisico. Entrambe sono vere nel loro dominio.</p>
+
+  <h3>5. L'eredità politica: libertà di ricerca</h3>
+  <p>Il caso Galileo diventò, nei secoli successivi, il simbolo della lotta per la libertà intellettuale contro l'oscurantismo. Illuministi, positivisti, laici di ogni tipo lo invocarono come martire della ragione. Questa lettura è parzialmente mitologica (Galileo era un credente sincero, non un libero pensatore ateo), ma coglie qualcosa di reale: il rifiuto di sottomettere la ricerca empirica a qualsiasi autorità esterna.</p>
+
+  <div class="section-divider">— ✦ —</div>
+
+  <h3>La rivoluzione scientifica nel contesto europeo</h3>
+  <p>Galileo non è isolato: fa parte di una trasformazione generale del pensiero europeo che include Copernico (1473–1543), Keplero (1571–1630), Bacone (1561–1626) e culmina in Newton (1643–1727). La rivoluzione scientifica del XVII secolo è forse il cambiamento più profondo nella storia intellettuale dell'Occidente: ridefinisce il rapporto tra uomo, natura e Dio.</p>
+</section>
+
+<!-- MARINO -->
+<section id="marino" class="section">
+  <h2>Marino e l'Adone: l'elogio di Galileo</h2>
+
+  <p class="lead">Giovan Battista Marino (1569–1625) fu il più celebre poeta barocco italiano. Nel suo poema monumentale <em>L'Adone</em> (Parigi, 1623 — in oltre 40.000 versi), inserì nel Canto X, ottave 42–47, un elogio straordinario a Galileo, in cui Adone contempla il cielo attraverso il telescopio galileiano, guidato da Mercurio.</p>
+
+  <h3>Il contesto: Canto X dell'Adone</h3>
+  <p>L'<em>Adone</em> narra il mito classico dell'amore tra Adone e Venere. Nel Canto X, intitolato <em>Il cielo</em>, il giovane Adone viene trasportato da Mercurio in un palazzo celeste dove può osservare le stelle attraverso un portentoso "perspicil" — evidente allusione al cannocchiale galileiano. È in questo contesto che Marino interrompe il racconto mitico per tessere un encomio al "gran Galileo", inserito nella voce di Mercurio che guida Adone nell'esplorazione del cosmo.</p>
+
+  <p>Le ottave 42–47 formano un blocco unitario: l'ottava 42 introduce Galileo presentandolo come gloria della Toscana e descrivendo il telescopio come dono della Provvidenza; le ottave 43–47 sviluppano l'elogio con la descrizione analitica delle scoperte e culminano nell'apostrofe finale dell'ottava 47 con la memorabile immagine delle "porte del cielo" aperte con "man gigante".</p>
+
+  <div class="box" style="background:rgba(139,94,10,0.05); border-color:rgba(139,94,10,0.18);">
+    <h4>Nota filologica</h4>
+    <p>La numerazione delle ottave varia leggermente nelle diverse edizioni dell'<em>Adone</em>. Le ottave 42–47 del Canto X corrispondono al nucleo dell'elogio galileiano nelle edizioni critiche moderne, tra cui quella curata da Giovanni Pozzi per Einaudi (1976). Il testo qui riportato segue la tradizione dell'edizione parigina originale del 1623.</p>
+  </div>
+
+  <h3>Il testo: Canto X, ottave 42–47</h3>
+
+  <div class="verse-block">
+    <strong style="font-size:0.85rem; letter-spacing:0.1em; color:var(--gold); font-style:normal;">Ottava 42</strong><br>
+    Mira là quella gloria di Toscana,<br>
+    quella luce d'Etruria, il gran Galileo,<br>
+    a cui non fu la Providenza arcana<br>
+    di fabricar sì bello strumento reo;<br>
+    questi, per cui sì poco oggi rimana<br>
+    chiuso il sen de l'olimpico Empireo,<br>
+    che 'l ciel, non più serrato a i nostri lumi,<br>
+    quasi porta spalanca i suoi volumi.<br><br>
+
+    <strong style="font-size:0.85rem; letter-spacing:0.1em; color:var(--gold); font-style:normal;">Ottava 43</strong><br>
+    Questi che in freno al tuo pensiero audace<br>
+    pone, Adone, il piacer degli occhi tuoi,<br>
+    uom di cui tanto e tal merto si tace,<br>
+    che tacerne è gran lode ai giorni suoi,<br>
+    questi, ch'il cielo aperse e in terra il face<br>
+    scorrer lucente co' rifulgenti suoi<br>
+    raggi, il gran Galileo, di cui si veste<br>
+    di novo onore la Toscana e l'Este.<br><br>
+
+    <strong style="font-size:0.85rem; letter-spacing:0.1em; color:var(--gold); font-style:normal;">Ottava 44</strong><br>
+    Questi con occhio acuto e con l'ingegno<br>
+    penetra i cieli e i lor segreti svela,<br>
+    di quattro stelle il glorioso segno<br>
+    che il Ciel copriva, or scopre ed or rivela;<br>
+    al gran Cosimo suo debito pegno<br>
+    di fé consacra e di virtù fedele,<br>
+    e, novo Atlante, le stellate sfere<br>
+    porta sul dosso e regge e in man le tiene.<br><br>
+
+    <strong style="font-size:0.85rem; letter-spacing:0.1em; color:var(--gold); font-style:normal;">Ottava 45</strong><br>
+    Quest'è colui che, col perspicil novo<br>
+    mirando in alto, i veri segni elice<br>
+    di Giove i figli, e in cielo imprime e trova<br>
+    di Cosimo il gran nome in forma felice;<br>
+    del Sole le macchie osserva e prova<br>
+    che 'l lucido pianeta il moto elice:<br>
+    e vede che la Luna ha valli e monti<br>
+    e che il ciel di stelle ha vari conti.<br><br>
+
+    <strong style="font-size:0.85rem; letter-spacing:0.1em; color:var(--gold); font-style:normal;">Ottava 46</strong><br>
+    Non più con sola Venere risplende<br>
+    quel che già fu Mercurio e già fu Marte,<br>
+    ché del terzo pianeta or si comprende<br>
+    che in due corna la falce si diparte;<br>
+    non più sol Giove i suoi pianeti prende,<br>
+    ché Saturno pur con varia parte<br>
+    mostrasi, e par che tre facce dimostri,<br>
+    né i Figli suoi conosce, né i suoi rostri.<br><br>
+
+    <strong style="font-size:0.85rem; letter-spacing:0.1em; color:var(--gold); font-style:normal;">Ottava 47</strong><br>
+    O degli antichi filosofi scorno,<br>
+    o novello stupor del secol nostro,<br>
+    o gloria immortal del secol adorno,<br>
+    che 'l celeste valor ci hai posto in ostro!<br>
+    Cangia il ciel faccia, e il cielo ha novo giorno;<br>
+    l'occhio umano si fa specchio e ministro:<br>
+    tu sol, Galileo, apristi al mondo errante<br>
+    le porte del ciel con man gigante.
+  </div>
+
+  <h3>Parafrasi e commento verso per verso</h3>
+
+  <div class="paraphrase-block">
+    <strong style="color:#2d1a00; font-family:'Playfair Display',serif; font-style:normal;">Ottava 42 — Parafrasi:</strong><br>
+    Guarda là quella gloria della Toscana, quella luce dell'Etruria: il grande Galileo, al quale la Provvidenza nascosta non fu avara nel concedergli di costruire uno strumento così meraviglioso (il telescopio); grazie a costui, ormai ben poco rimane celato del seno dell'olimpico Empireo — giacché il cielo, non più sbarrato ai nostri occhi, quasi spalanca come una porta i suoi libri segreti (i propri misteri). <em>— L'ottava apre con l'esclamazione ammirata "Mira là", che orienta fisicamente lo sguardo di Adone verso Galileo. La Provvidenza divina non è ostile alla scienza: essa stessa ha permesso la costruzione del telescopio. Il cielo diventa un libro spalancato — immagine che richiama la metafora galileiana del "libro della natura".</em>
+  </div>
+
+  <div class="paraphrase-block">
+    <strong style="color:#2d1a00; font-family:'Playfair Display',serif; font-style:normal;">Ottava 43 — Parafrasi:</strong><br>
+    Costui che frena il tuo pensiero ardito, o Adone, offrendoti lo spettacolo meraviglioso che tiene fermi i tuoi occhi, è un uomo di così grande e straordinario merito che persino il silenzio che lo circonda è, ai giorni nostri, una grande lode (perché nessuna parola può essere all'altezza); costui che ha aperto il cielo e lo fa scorrere luminoso sulla Terra con i suoi raggi splendenti è il grande Galileo, di cui si riveste di nuovo onore la Toscana e l'Este (la casata d'Este, o le regioni orientali dell'Italia). <em>— Il "silenzio come lode" è una figura tipicamente barocca (la preterizione): il merito è talmente grande che le parole risultano inadeguate, e dunque il tacere diventa esso stesso elogio supremo.</em>
+  </div>
+
+  <div class="paraphrase-block">
+    <strong style="color:#2d1a00; font-family:'Playfair Display',serif; font-style:normal;">Ottava 44 — Parafrasi:</strong><br>
+    Costui con occhio acuto e con l'ingegno penetra i cieli e ne svela i segreti; scopre e rivela il glorioso segnale dei quattro astri (i satelliti di Giove) che il Cielo teneva nascosti; li consacra al suo grande Cosimo (de' Medici) come debito pegno di fedeltà e di leale virtù; e, come un nuovo Atlante, porta sulle spalle le sfere stellate, le regge e le tiene in mano. <em>— L'immagine di Galileo-Atlante è la più celebre e discussa del passo: il Titano della mitologia classica era condannato a reggere il cielo come punizione; Galileo invece lo "regge" con la mente, dominandolo. È un rovesciamento semantico tipicamente barocco.</em>
+  </div>
+
+  <div class="paraphrase-block">
+    <strong style="color:#2d1a00; font-family:'Playfair Display',serif; font-style:normal;">Ottava 45 — Parafrasi:</strong><br>
+    Questi è colui che, guardando in alto con il nuovo telescopio (<em>perspicil</em>), trae alla luce i veri segni e scopre i satelliti di Giove ("i figli di Giove"), imprimendo in cielo il grande nome di Cosimo in forma fortunata; osserva le macchie del Sole e prova che il luminoso pianeta ha un proprio moto di rotazione; e vede che la Luna ha valli e monti, e che il cielo possiede un numero variabile e sorprendente di stelle. <em>— Il termine "perspicil" è il latinismo dal perspicillum galileiano: Marino usa il nome tecnico ufficiale che Galileo stesso adottò nel Sidereus Nuncius. Segno che il poeta è perfettamente aggiornato sulle scoperte scientifiche contemporanee.</em>
+  </div>
+
+  <div class="paraphrase-block">
+    <strong style="color:#2d1a00; font-family:'Playfair Display',serif; font-style:normal;">Ottava 46 — Parafrasi:</strong><br>
+    Non più Venere risplende solitaria con quell'astro che gli antichi confusero con Mercurio o con Marte (errori di identificazione dell'astronomia pre-telescopica); perché ora si comprende che il terzo pianeta (Venere) appare con la sua falce divisa in due corna (le fasi di Venere — scoperta galileiana fondamentale che prova che Venere orbita intorno al Sole). Non solo Giove ha i propri satelliti; anche Saturno si mostra con aspetto variabile, sembrando avere tre facce (Galileo osservò gli anelli di Saturno come due globi laterali, senza capire fossero anelli), e neppure esso riconosce i propri "figli" (le sue lune) né i propri "rostri" (i prolungamenti laterali). <em>— Questa ottava è la più tecnica e ricca di contenuto astronomico: Marino traduce in meraviglia barocca i dati del Sidereus Nuncius e delle osservazioni galileiane di Saturno.</em>
+  </div>
+
+  <div class="paraphrase-block">
+    <strong style="color:#2d1a00; font-family:'Playfair Display',serif; font-style:normal;">Ottava 47 — Parafrasi:</strong><br>
+    O vergogna degli antichi filosofi (che non sapevano nulla di tutto questo!), o nuovo stupore del nostro secolo, o gloria immortale del secolo ornato di tanti ingegni, tu che ci hai mostrato il valore del cielo rivestendolo di porpora regale! Il cielo cambia faccia, e il cielo ha un nuovo giorno; l'occhio umano diventa specchio e strumento di conoscenza: tu solo, Galileo, hai aperto al mondo errante le porte del cielo con mano gigante. <em>— L'ottava finale è il culmine dell'elogio: l'apostrofe diretta "O... o... o..." (triplice anafora esclamativa) crea un effetto di crescendo retorico. Il confronto con i filosofi antichi segna la superiorità del presente sul passato — tema tipicamente barocco e galileiano. La "man gigante" con cui Galileo apre le porte del cielo richiama e chiude circolarmente la metafora della porta spalancata dell'ottava 42.</em>
+  </div>
+
+  <h3>Analisi del passo: stile, figure retoriche e significato culturale</h3>
+
+  <p>Marino trasforma Galileo in un <strong style="color:#2d1a00">eroe mitico</strong> — un nuovo Atlante che regge le sfere celesti, un titano che apre le porte del cielo con mano gigante. È un ritratto tipicamente barocco: la <em>meraviglia</em> (categoria estetica centrale della poetica mariniana — "è del poeta il fin la meraviglia") è qui generata non dalla finzione poetica ma dalla scienza reale. Galileo ha fatto qualcosa che supera la fantasia: ha davvero aperto il cielo.</p>
+
+  <p>Sul piano retorico, il passo si struttura intorno a figure tipicamente barocche: la <strong>anafora</strong> di "Questi" (ottave 43–45) crea un ritmo incalzante che accumula le scoperte come un catalogo eroico; la <strong>perifrasi</strong> è usata per i satelliti di Giove ("quattro stelle", "i figli di Giove"), per le fasi di Venere ("la falce che si diparte in due corna"); la <strong>hyperbole</strong> culmina nell'ottava 47 con la "man gigante" e le "porte del cielo". La struttura circolare del blocco (le porte spalancate dell'ottava 42 ritornano nell'ottava 47) conferisce all'elogio una compiutezza architettonica.</p>
+
+  <div class="box">
+    <h4>Marino e Galileo: un'amicizia intellettuale e artistica</h4>
+    <p>I due si conobbero probabilmente a Roma intorno al 1611, quando Galileo era membro dell'Accademia dei Lincei. Marino frequentava quegli stessi ambienti intellettuali. La pubblicazione dell'<em>Adone</em> (Parigi, 1623) è quasi contemporanea a quella del <em>Saggiatore</em> galileiano (Roma, 1623): entrambi i libri, nello stesso anno, cercano di ridefinire i confini del sapere e della meraviglia. Marino sente che il cannocchiale è l'oggetto simbolo del nuovo secolo, proprio come l'<em>Adone</em> vorrebbe essere il poema-simbolo del Barocco.</p>
+  </div>
+</section>
+
+<!-- BRECHT -->
+<section id="brecht" class="section">
+  <h2>Brecht e la Vita di Galileo</h2>
+
+  <div class="brecht-tag">Teatro Epico — Bertolt Brecht</div>
+
+  <p class="lead">Bertolt Brecht (1898–1956) scrisse tre versioni della <em>Vita di Galileo</em> tra il 1938 e il 1947. È uno dei capolavori del teatro epico del Novecento e una delle letture più originali e provocatorie del mito galileiano.</p>
+
+  <h3>Perché Brecht scelse Galileo</h3>
+  <p>Brecht iniziò a scrivere il dramma nel 1938, in esilio, mentre in Europa il nazismo e il fascismo stavano distruggendo la libertà intellettuale. Galileo divenne per lui un <strong style="color:#2d1a00">simbolo ambiguo</strong>: non l'eroe trionfante della ragione illuminista, ma un uomo che aveva tradito la propria rivoluzione scientifica abiurando.</p>
+
+  <p>La seconda versione fu scritta nel 1945–1947, dopo Hiroshima. La bomba atomica aveva dimostrato che la scienza non è neutrale: può essere strumento di distruzione. Brecht ripensò Galileo ancora: lo scienziato che si sottomette all'autorità per sopravvivere non è solo un codardo individuale, ma il modello di come la scienza può essere separata dalla responsabilità etica.</p>
+
+  <div class="box">
+    <h4>Le tre versioni</h4>
+    <p><strong>Prima versione (1938–39):</strong> Galileo è presentato con simpatia. L'abiura è quasi giustificata: sopravvivere per continuare a fare scienza. Tono relativamente indulgente.</p>
+    <p><strong>Seconda versione americana (1945–47):</strong> Dopo Hiroshima, Brecht radicalizza il giudizio. Galileo diventa quasi un traditore: la sua abiura ha segnato per sempre il rapporto scienza-potere, insegnando agli scienziati che possono cedere all'autorità senza conseguenze.</p>
+    <p><strong>Versione definitiva (1955–56):</strong> Sintesi delle due. Il Galileo brechtiano è un personaggio contraddittorio: genio intellettuale e vile di fronte al potere. Il dramma non dà risposte, ma pone domande.</p>
+  </div>
+
+  <h3>Il teatro epico e l'effetto di straniamento</h3>
+  <p>Brecht rifiutava il teatro aristotelico dell'immedesimazione. Il suo <em>teatro epico</em> vuole che lo spettatore rimanga lucido, critico, distaccato — non che si immedesimi nel protagonista. Il <em>Verfremdungseffekt</em> (effetto di straniamento) si ottiene attraverso canzoni, cartelli con titoli delle scene, commenti del narratore, gestualità non naturalistica.</p>
+
+  <p>Nella <em>Vita di Galileo</em>, lo spettatore non deve piangere con Galileo: deve <em>giudicarlo</em>.</p>
+
+  <h3>Le scene principali</h3>
+
+  <div class="scene-card">
+    <h4>Scena 1 — La dimostrazione del sistema copernicano</h4>
+    <p>Galileo spiega al giovane Andrea il sistema eliocentrico usando sedie e una mela. La scena è didattica e gioiosa: la scienza come liberazione. Ma Brecht ci mostra già che Galileo ha bisogno di soldi — venderà il telescopio alla Repubblica di Venezia come se fosse una sua invenzione.</p>
+  </div>
+
+  <div class="scene-card">
+    <h4>Scena 13 — L'abiura</h4>
+    <p>È la scena centrale e più controversa. Mentre i discepoli attendono fuori dalla stanza, sperando che Galileo non abiuri, i rintocchi del campanile segnano il tempo. Poi il silenzio. E la formula. Andrea grida: "Sventurata la terra che non ha eroi!" — e Galileo risponde con una delle battute più famose del teatro del Novecento.</p>
+    <div class="box-quote box" style="margin-top:14px;">
+      <div class="quote-text">"Sventurata la terra che ha bisogno di eroi."</div>
+      <div class="quote-attr">— Brecht, <em>Vita di Galileo</em>, Scena 13</div>
+    </div>
+  </div>
+
+  <div class="scene-card">
+    <h4>Scena 14 — Il monologo del tradimento</h4>
+    <p>Galileo, ormai vecchio, cieco, agli arresti, parla con Andrea — che viene a trovarlo per portare i <em>Discorsi</em> in Olanda. In un lungo monologo, Galileo accusa se stesso: avrebbe potuto resistere, avrebbe potuto fare della scienza una professione pubblica con dignità. Invece ha insegnato agli scienziati che si può cedere.</p>
+    <div class="box-quote box" style="margin-top:14px;">
+      <div class="quote-text">"Se avessi resistito, gli scienziati naturali avrebbero potuto elaborare qualcosa come il giuramento di Ippocrate dei medici, il voto di usare la loro scienza solo per il bene dell'umanità."</div>
+      <div class="quote-attr">— Brecht, <em>Vita di Galileo</em>, Scena 14 (parafrasi)</div>
+    </div>
+  </div>
+
+  <h3>Il Galileo di Brecht vs. il Galileo storico</h3>
+  <p>Brecht non cerca l'accuratezza storica: usa Galileo come specchio per il presente. Il suo Galileo è il simbolo dello scienziato del XX secolo che poteva rifiutarsi di lavorare alla bomba atomica e non lo fece. È Oppenheimer. È Einstein. È chiunque abbia messo la propria competenza al servizio del potere senza chiedersi per quale fine.</p>
+
+  <p>L'accusa brechtiana è radicale: la neutralità della scienza è una menzogna. Lo scienziato è responsabile di ciò che fa con la propria scoperta.</p>
+
+  <div class="box">
+    <h4>Impatto culturale e attualità</h4>
+    <p>La <em>Vita di Galileo</em> rimane uno dei testi teatrali più rappresentati al mondo. Ogni volta che si discute di responsabilità degli scienziati — nelle armi, nei social media, nella bioetica — Brecht ritorna. Il dibattito tra Galileo e il Cardinale Inquisitore è ancora il nostro dibattito: chi decide cosa si può sapere, e a quali condizioni?</p>
+  </div>
+
+  <div class="section-divider">— ✦ —</div>
+
+  <h3>Per il liceo linguistico: spunti comparativi</h3>
+  <p>Brecht scrisse diverse versioni del dramma in tedesco e poi lo adattò in inglese con la collaborazione dell'attore Charles Laughton (che interpretò Galileo a Broadway nel 1947). Il testo invita a confronti con la letteratura inglese e francese dell'epoca: Beckett, Camus, Sartre — tutti autori che pongono la questione della responsabilità individuale di fronte alla storia.</p>
+</section>
+
+<!-- GLOSSARIO -->
+<section id="glossario" class="section">
+  <h2>Glossario</h2>
+  <p class="lead">Termini chiave per comprendere il mondo di Galileo — dalla scienza alla teologia, dalla filosofia alla letteratura.</p>
+
+  <div class="glossario-grid" id="glossarioGrid"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="section">
+  <h2>Quiz — Venti Domande</h2>
+  <p class="lead">Metti alla prova le tue conoscenze su Galileo: vita, opere, scoperte, processo, Marino e Brecht. Venti domande a scelta multipla.</p>
+
+  <div class="quiz-container" id="quizContainer">
+    <div class="quiz-progress">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="quiz-progress-text" id="progressText">0 / 20</div>
+    </div>
+    <div id="quizContent"></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// NAV
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scrollToDialogo() {
+  // Activate the opere section first
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('opere').classList.add('active');
+  const btn = document.querySelector('nav button[onclick="showSection(\'opere\')"]');
+  if (btn) btn.classList.add('active');
+  setTimeout(() => {
+    const el = document.getElementById('dialogo-approfondimento');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function scrollToCastelli() {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('opere').classList.add('active');
+  const btn = document.querySelector('nav button[onclick="showSection(\'opere\')"]');
+  if (btn) btn.classList.add('active');
+  setTimeout(() => {
+    const el = document.getElementById('castelli-approfondimento');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// GLOSSARIO
+const glossarioData = [
+  { term: "Eliocentrismo", def: "Teoria secondo cui il Sole è al centro del sistema solare e i pianeti (compresa la Terra) ruotano intorno ad esso. Proposta da Copernico nel 1543, sostenuta e dimostrata empiricamente da Galileo attraverso le osservazioni telescopiche (fasi di Venere, satelliti di Giove, ecc.)." },
+  { term: "Geocentrismo", def: "Sistema tradizionale aristotelico-tolemaico che poneva la Terra immobile al centro dell'universo, con Sole, Luna, pianeti e stelle che ruotavano intorno ad essa in sfere di etere perfetto. Sostenuto dalla Chiesa come compatibile con le Scritture." },
+  { term: "Metodo sperimentale", def: "Procedura conoscitiva introdotta da Galileo: osservazione del fenomeno, formulazione di un'ipotesi, verifica quantitativa attraverso l'esperimento controllato, espressione della legge in linguaggio matematico. È il fondamento della scienza moderna." },
+  { term: "Telescopio (perspicillum)", def: "Strumento ottico che Galileo non inventò (fu inventato in Olanda nel 1608) ma perfezionò autonomamente nel 1609, portandolo a un ingrandimento di 30 volte. Lo puntò sistematicamente verso il cielo, facendo scoperte rivoluzionarie. Marino lo chiama 'perspicil'." },
+  { term: "Abiura", def: "Atto formale con cui Galileo, il 22 giugno 1633, davanti al Tribunale dell'Inquisizione, ritrattò pubblicamente la propria adesione alla teoria copernicana e promise di non sostenerla mai più. L'abiura era la condizione per evitare la pena corporale (la tortura) e forse la morte." },
+  { term: "Inquisizione", def: "Tribunale ecclesiastico istituito nel Medioevo per combattere l'eresia. Nel XVII secolo, la Congregazione del Sant'Uffizio (Inquisizione romana) era responsabile dell'ortodossia dottrinale. Condusse il processo a Galileo nel 1633." },
+  { term: "Isocronismo del pendolo", def: "Proprietà del pendolo scoperta da Galileo (c. 1583): il periodo di oscillazione di un pendolo dipende dalla lunghezza del filo, non dall'ampiezza dell'oscillazione né dalla massa del grave. Fondamentale per la costruzione degli orologi a pendolo." },
+  { term: "Sidereus Nuncius", def: "Letteralmente 'Messaggero stellare'. Breve trattato in latino pubblicato da Galileo nel marzo 1610, in cui annunciava le sue scoperte telescopiche: superficie lunare irregolare, risoluzione della Via Lattea in stelle, quattro satelliti di Giove ('Astri Medicei')." },
+  { term: "Teatro epico", def: "Forma teatrale teorizzata e praticata da Bertolt Brecht, che si oppone al teatro aristotelico dell'immedesimazione. Lo spettatore non deve identificarsi con i personaggi ma mantenersi critico e distaccato. Si ottiene tramite l'effetto di straniamento (Verfremdungseffekt)." },
+  { term: "Verfremdungseffekt", def: "Termine tedesco (letteralmente: 'effetto di straniamento' o 'effetto di alienazione') usato da Brecht per descrivere le tecniche teatrali che impediscono l'immedesimazione dello spettatore: canzoni che interrompono l'azione, cartelli esplicativi, recitazione non naturalistica, commenti narrativi." },
+  { term: "Dialogo sopra i due massimi sistemi", def: "Opera di Galileo pubblicata nel 1632, in forma di dialogo in tre giornate tra Salviati (portavoce di Galileo), Sagredo (intellettuale aperto) e Simplicio (difensore del geocentrismo). Scritto in italiano volgare, fu la causa immediata del processo del 1633." },
+  { term: "Lincei (Accademia dei)", def: "Prima accademia scientifica moderna, fondata a Roma nel 1603 dal principe Federico Cesi. Il suo simbolo era la lince, animale dalla vista acutissima — metafora della ricerca empirica. Galileo ne fu membro dal 1611 e pubblicò molte sue opere sotto il patrocinio dell'Accademia." },
+  { term: "Controriforma", def: "Movimento di riforma interna alla Chiesa cattolica in risposta alla Riforma protestante, avviato dal Concilio di Trento (1545–1563). Tra le sue conseguenze: rafforzamento dell'Inquisizione, creazione dell'Indice dei libri proibiti, controllo rigido dell'ortodossia teologica e scientifica." },
+  { term: "Adone (Marino)", def: "Poema mitologico barocco di Giovan Battista Marino, pubblicato a Parigi nel 1623. In 45.000 versi, narra l'amore tra Adone e Venere. Nel Canto X contiene un celebre elogio di Galileo, inserito nella descrizione del viaggio celeste di Adone attraverso un telescopio." },
+  { term: "Meraviglia (Maraviglia)", def: "Categoria estetica centrale della poetica barocca di Marino: fine dell'arte è 'far stupire' ('chi non sa far stupire, vada alla striglia'). La meraviglia è suscitata dall'ingegno dell'artista che trova accostamenti inaspettati. Marino trovò nella scienza galileiana una fonte di meraviglia autentica." },
+  { term: "Indice dei libri proibiti", def: "Lista ufficiale di libri che i cattolici non potevano leggere senza permesso speciale, istituita nel 1559. Il Dialogo di Galileo fu inserito nell'Indice nel 1633 e vi rimase fino al 1822. L'Indice fu abolito nel 1966." },
+  { term: "Il Saggiatore", def: "Opera polemica di Galileo (1623) in cui risponde al gesuita Orazio Grassi sulla natura delle comete. Contiene la celebre metafora del 'libro della natura scritto in lingua matematica'. Dedicata a Papa Urbano VIII (Maffeo Barberini), amico di Galileo." },
+  { term: "Legge d'inerzia", def: "Principio secondo cui un corpo in movimento rettilineo uniforme tende a mantenere tale moto se non interviene una forza esterna. Anticipata da Galileo nelle sue riflessioni sul moto, fu poi formulata da Newton come Prima Legge del moto (1687)." },
+  { term: "Maria Celeste (Virginia Galilei)", def: "Primogenita di Galileo (1600–1634), fatta entrare in convento come suora col nome di Suor Maria Celeste a causa della sua condizione di figlia illegittima. Intrattenne con il padre una corrispondenza affettuosissima. Morì l'anno dopo il processo, spezzando il cuore di Galileo." },
+  { term: "Discorsi e dimostrazioni matematiche", def: "Ultima grande opera di Galileo (1638), pubblicata in Olanda (Leida) per sfuggire alla censura. In due 'nuove scienze' (resistenza dei materiali e cinematica), fonda le basi della fisica classica. Scritta mentre Galileo era cieco e agli arresti domiciliari." },
+];
+
+function buildGlossario() {
+  const grid = document.getElementById('glossarioGrid');
+  glossarioData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'glossario-item';
+    div.innerHTML = `<div class="glossario-term">${item.term} <span class="arrow">▶</span></div><div class="glossario-def">${item.def}</div>`;
+    div.onclick = () => div.classList.toggle('open');
+    grid.appendChild(div);
+  });
+}
+buildGlossario();
+
+// QUIZ
+const questions = [
+  {
+    q: "In quale città nacque Galileo Galilei e in quale anno?",
+    opts: ["Firenze, 1542", "Pisa, 1564", "Venezia, 1571", "Padova, 1560"],
+    ans: 1,
+    exp: "Galileo nacque a Pisa il 15 febbraio 1564, figlio del musicista Vincenzo Galilei. Stesso anno di nascita di Shakespeare e anno di morte di Michelangelo."
+  },
+  {
+    q: "Quale opera del 1610 annunciò le scoperte telescopiche di Galileo, tra cui i satelliti di Giove?",
+    opts: ["Il Saggiatore", "Dialogo sopra i due massimi sistemi", "Sidereus Nuncius", "Discorsi e dimostrazioni"],
+    ans: 2,
+    exp: "Il Sidereus Nuncius (Messaggero stellare), pubblicato nel marzo 1610, annunciò la superficie irregolare della Luna, la Via Lattea e i quattro satelliti di Giove."
+  },
+  {
+    q: "A chi era destinata la Lettera a Benedetto Castelli (1613) e quale occasione la provocò?",
+    opts: [
+      "Al Papa, dopo il primo processo del 1616",
+      "A un monaco matematico allievo di Galileo, dopo una cena a corte in cui si discusse di Copernico e Scritture",
+      "Alla Granduchessa Cristina, per difendersi dagli attacchi del Sant'Uffizio",
+      "Al cardinale Bellarmino, per spiegare le sue scoperte telescopiche"
+    ],
+    ans: 1,
+    exp: "Benedetto Castelli era un monaco benedettino e allievo di Galileo. In una cena a corte medicea, fu interrogato sulla compatibilità del sistema copernicano con le Scritture. Riferì l'accaduto a Galileo, che rispose con questa lettera fondamentale del 21 dicembre 1613."
+  },
+  {
+    q: "Qual è il celebre passo biblico del libro di Giosuè che i teologi usavano contro Galileo?",
+    opts: [
+      "La creazione del mondo in sette giorni",
+      "Il diluvio universale e l'arca di Noè",
+      "Giosuè che ordina al Sole di fermarsi durante la battaglia di Gabaon",
+      "Il profeta Elia trasportato in cielo su un carro di fuoco"
+    ],
+    ans: 2,
+    exp: "Il passo di Giosuè 10, 12-13 racconta che durante la battaglia di Gabaon, Giosuè chiese a Dio che il Sole si fermasse. I teologi sostenevano che questo provasse che il Sole si muove (sistema tolemaico) e che la Terra è ferma."
+  },
+  {
+    q: "Qual è la risposta originale di Galileo al passo di Giosuè nella Lettera a Castelli?",
+    opts: [
+      "Il passo è metaforico e non va letto letteralmente",
+      "Nel sistema copernicano, fermando il Sole (motore del sistema solare) si ferma l'intero meccanismo — il passo è anzi più coerente con Copernico che con Tolomeo",
+      "La Bibbia parla solo di salvezza e non fa mai affermazioni astronomiche",
+      "Il passo fu interpolato da copisti medievali e non è autentico"
+    ],
+    ans: 1,
+    exp: "Galileo argomenta che nel sistema tolemaico fermare solo il Sole non basterebbe (il Primo Mobile continuerebbe a trascinare tutto). Nel sistema copernicano invece il Sole è il motore dell'intero sistema: fermarlo significa fermare tutto il meccanismo cosmico, rendendo il miracolo più sensato."
+  },
+  {
+    q: "Quale principio ermeneutico introduce Galileo nella Lettera a Castelli riguardo al linguaggio biblico?",
+    opts: [
+      "Le Scritture hanno sempre significato letterale e non possono essere interpretate",
+      "La Bibbia si esprime in modo 'accomodato' al popolo e non intende fare affermazioni scientifiche precise",
+      "Solo i matematici possono interpretare correttamente la Bibbia",
+      "Le Scritture vanno tradotte di nuovo alla luce delle scoperte scientifiche"
+    ],
+    ans: 1,
+    exp: "Galileo sostiene che le Scritture usano un linguaggio 'accomodato' — adattato alla comprensione del popolo, non alla precisione scientifica. Come nessuno pensa che Dio abbia emozioni umane quando la Bibbia dice 'Dio si adiò', così 'il Sole sorse' non è un'affermazione astronomica letterale."
+  },
+  {
+    q: "Quando avvenne l'abiura di Galileo e dove?",
+    opts: [
+      "1616, Roma, Palazzo Farnese",
+      "1633, Roma, Santa Maria sopra Minerva",
+      "1632, Firenze, Palazzo Pitti",
+      "1638, Arcetri, villa di Galileo"
+    ],
+    ans: 1,
+    exp: "L'abiura avvenne il 22 giugno 1633 nella basilica di Santa Maria sopra Minerva a Roma, davanti al Tribunale dell'Inquisizione."
+  },
+  {
+    q: "Chi erano i tre personaggi del Dialogo sopra i due massimi sistemi del mondo e quali posizioni rappresentavano?",
+    opts: [
+      "Aristotele (geocentrismo), Copernico (eliocentrismo), Tolomeo (mediazione)",
+      "Salviati (portavoce di Galileo/eliocentrismo), Sagredo (intellettuale aperto), Simplicio (geocentrismo aristotelico)",
+      "Galileo, Keplero, Newton — i tre fondatori della fisica moderna",
+      "Cosimo de' Medici, Urbano VIII, Bellarmino — le tre autorità del tempo"
+    ],
+    ans: 1,
+    exp: "Il Dialogo è un dibattito tra Salviati (portavoce di Galileo, sostiene l'eliocentrismo), Sagredo (intellettuale aperto e moderatore, il 'lettore ideale') e Simplicio (difensore del sistema aristotelico-tolemaico, spesso ridicolizzato)."
+  },
+  {
+    q: "Quale delle quattro 'giornate' del Dialogo tratta il principio di relatività del moto e la famosa metafora della nave?",
+    opts: ["Prima Giornata", "Seconda Giornata", "Terza Giornata", "Quarta Giornata"],
+    ans: 1,
+    exp: "La Seconda Giornata affronta le obiezioni fisiche al moto terrestre. Galileo risponde con il principio di relatività del moto: nella cabina di una nave in movimento uniforme, tutto accade come se la nave fosse ferma — il moto condiviso è invisibile all'osservatore."
+  },
+  {
+    q: "Quale famosa frase apocrifa viene attribuita a Galileo dopo l'abiura?",
+    opts: ["Cogito ergo sum", "Eppur si muove", "E la terra gira", "Dio non gioca a dadi"],
+    ans: 1,
+    exp: "'Eppur si muove' è una frase quasi certamente apocrifa, ma diventata il simbolo della resistenza interiore di Galileo. La prima menzione documentata è settecentesca."
+  },
+  {
+    q: "Quale università frequentò Galileo per diciotto anni, definendoli i più felici della sua vita?",
+    opts: ["Bologna", "Pisa", "Padova", "Roma"],
+    ans: 2,
+    exp: "Galileo insegnò all'Università di Padova dal 1592 al 1610. La Repubblica di Venezia garantiva maggiore libertà intellettuale rispetto agli Stati pontifici."
+  },
+  {
+    q: "Chi era Papa Urbano VIII, perché si infuriò con Galileo, e che conseguenza ne seguì?",
+    opts: [
+      "Un nemico dichiarato di Galileo; ordinò il processo nel 1616",
+      "L'amico Maffeo Barberini; si sentì ridicolizzato nel personaggio di Simplicio; ordinò il processo del 1633",
+      "Un papa indifferente; il processo fu avviato autonomamente dall'Inquisizione",
+      "Il cardinale Bellarmino; volle punire Galileo per aver pubblicato il Sidereus Nuncius senza permesso"
+    ],
+    ans: 1,
+    exp: "Maffeo Barberini era amico personale di Galileo. Diventato Urbano VIII nel 1623, riconobbe le sue stesse parole nella bocca di Simplicio (il personaggio più debole del Dialogo) e si sentì tradito. Ordinò il processo del 1633."
+  },
+  {
+    q: "Qual è il concetto di 'due libri' che Galileo introduce nella Lettera a Castelli?",
+    opts: [
+      "I due Testamenti (Antico e Nuovo) interpretati in chiave scientifica",
+      "Dio si è rivelato nel libro delle Scritture e nel libro della Natura: entrambi veri, ma con metodi di lettura diversi",
+      "Il libro di Copernico e il libro di Aristotele come fonti ugualmente valide",
+      "Il libro della matematica e il libro della filosofia come due vie parallele alla verità"
+    ],
+    ans: 1,
+    exp: "Galileo propone che Dio abbia scritto due libri: le Scritture (che insegnano la fede e la salvezza) e la Natura (che rivela i meccanismi del mondo fisico attraverso osservazione e matematica). I due libri non si contraddicono — hanno lo stesso autore — ma richiedono strumenti di lettura diversi."
+  },
+  {
+    q: "In quale opera e in quale canto Marino inserì l'elogio di Galileo (ottave 42–47)?",
+    opts: [
+      "La Gerusalemme liberata, Canto XVIII",
+      "L'Orlando furioso, Canto VII",
+      "L'Adone, Canto X",
+      "Le Rime, Canto XV"
+    ],
+    ans: 2,
+    exp: "Giovan Battista Marino inserì il celebre elogio di Galileo nell'Adone, Canto X (Il cielo), ottave 42-47, durante il viaggio celeste di Adone guidato da Mercurio attraverso un telescopio."
+  },
+  {
+    q: "Come definisce Marino Galileo nell'Adone, e con quale immagine mitica?",
+    opts: [
+      "Un nuovo Prometeo che ruba il fuoco agli dei",
+      "Un nuovo Atlante che porta le stellate sfere sul dorso",
+      "Un nuovo Icaro che vola troppo vicino al Sole",
+      "Un nuovo Orfeo che incanta le stelle con la musica"
+    ],
+    ans: 1,
+    exp: "Marino definisce Galileo 'novo Atlante' che porta sul dorso le stellate sfere, le regge e le tiene in mano. A differenza del Titano mitologico (punito dagli dei), il Galileo-Atlante di Marino domina il cielo con l'ingegno, non per condanna."
+  },
+  {
+    q: "Qual è il significato dell'ottava 47 dell'elogio mariniano, quella finale?",
+    opts: [
+      "Un confronto tra Galileo e Copernico a favore di quest'ultimo",
+      "Un'apostrofe trionfale a Galileo che ha aperto al mondo le porte del cielo con 'man gigante'",
+      "Un'invocazione alla Vergine per proteggere lo scienziato dall'Inquisizione",
+      "Un elogio del Granduca Cosimo che ha finanziato le ricerche di Galileo"
+    ],
+    ans: 1,
+    exp: "L'ottava 47 è il culmine dell'elogio: con triplice anafora esclamativa ('O degli antichi filosofi scorno… o novello stupor… o gloria immortal…') e l'apostrofe diretta, Marino celebra Galileo che ha aperto 'le porte del ciel con man gigante' — chiudendo circolarmente il tema della porta spalancata introdotto nell'ottava 42."
+  },
+  {
+    q: "Quante versioni scrisse Brecht della Vita di Galileo e quale evento storico cambiò radicalmente la sua interpretazione?",
+    opts: [
+      "Due versioni; la Rivoluzione russa del 1917 cambiò la seconda",
+      "Tre versioni; la bomba atomica su Hiroshima (1945) radicalizò il giudizio sull'abiura",
+      "Quattro versioni; la Guerra Fredda ispirò la versione definitiva",
+      "Una versione, rivista continuamente fino alla morte di Brecht nel 1956"
+    ],
+    ans: 1,
+    exp: "Brecht scrisse tre versioni (1938-39, 1945-47, 1955-56). La bomba atomica su Hiroshima nel 1945 cambiò la sua lettura: Galileo non è più lo scienziato prudente che sopravvive per continuare a fare scienza, ma il simbolo del tradimento etico dello scienziato che cede al potere."
+  },
+  {
+    q: "Cosa risponde Galileo ad Andrea nella scena 13 di Brecht, quando il discepolo esclama 'Sventurata la terra che non ha eroi'?",
+    opts: [
+      "'Io sono stato un eroe a modo mio'",
+      "'Sventurata la terra che ha bisogno di eroi'",
+      "'Gli eroi non servono alla scienza, servono i fatti'",
+      "'La terra ha bisogno di matematici, non di eroi'"
+    ],
+    ans: 1,
+    exp: "'Sventurata la terra che ha bisogno di eroi' è una delle battute più celebri del teatro del Novecento. Brecht critica il culto dell'eroismo individuale: una società giusta non dovrebbe aver bisogno di eroi per sopravvivere."
+  },
+  {
+    q: "La Lettera a Castelli fu usata contro Galileo: da chi e in che modo?",
+    opts: [
+      "Dal cardinale Bellarmino, che la citò nel processo del 1633",
+      "Dal domenicano Niccolò Lorini, che ne inviò una copia (forse alterata) al Sant'Uffizio nel 1615",
+      "Da Urbano VIII, che la utilizzò per redigere il decreto anti-copernicano del 1616",
+      "Da Tommaso Caccini, che la lesse dal pulpito come prova di eresia"
+    ],
+    ans: 1,
+    exp: "Nel 1615 il domenicano Niccolò Lorini inviò una copia della Lettera a Castelli — forse deliberatamente alterata in alcuni passaggi — al Sant'Uffizio di Roma come prova delle posizioni ereticali di Galileo. Fu uno dei documenti del primo procedimento inquisitoriale (1615-1616)."
+  },
+  {
+    q: "In quale anno e come la Chiesa cattolica riabilitò ufficialmente Galileo?",
+    opts: [
+      "1822, togliendo il Dialogo dall'Indice dei libri proibiti",
+      "1939, durante il pontificato di Pio XII",
+      "1992, con una dichiarazione di Giovanni Paolo II al termine di una commissione di tredici anni",
+      "2000, durante il Grande Giubileo con una scusa pubblica collettiva"
+    ],
+    ans: 2,
+    exp: "Il 31 ottobre 1992, Giovanni Paolo II, a conclusione di una commissione di studio di tredici anni, dichiarò che i teologi dell'epoca avevano sbagliato condannando Galileo e che 'scienza e fede sono diverse vie per giungere alla verità' — 359 anni dopo l'abiura."
+  }
+];
+
+let currentQ = 0;
+let answers = new Array(20).fill(null);
+let finished = false;
+
+function buildQuiz() {
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const container = document.getElementById('quizContent');
+  if (finished) return;
+
+  const q = questions[currentQ];
+  const pct = (currentQ / 20) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = currentQ + ' / 20';
+
+  const answered = answers[currentQ];
+
+  let optsHtml = q.opts.map((opt, i) => {
+    let cls = '';
+    if (answered !== null) {
+      if (i === q.ans) cls = 'correct';
+      else if (i === answered && answered !== q.ans) cls = 'wrong';
+    }
+    const letters = ['A','B','C','D'];
+    return `<button class="quiz-option ${cls}" ${answered !== null ? 'disabled' : ''} onclick="selectAnswer(${i})">
+      <span class="opt-letter">${letters[i]}</span>
+      <span>${opt}</span>
+    </button>`;
+  }).join('');
+
+  const expVisible = answered !== null ? 'visible' : '';
+
+  container.innerHTML = `
+    <div class="quiz-question-card">
+      <div class="quiz-q-number">Domanda ${currentQ + 1} di 20</div>
+      <div class="quiz-q-text">${q.q}</div>
+      <div class="quiz-options">${optsHtml}</div>
+      <div class="quiz-explanation ${expVisible}">💡 ${q.exp}</div>
+    </div>
+    <div style="display:flex; gap:12px; justify-content:space-between; align-items:center;">
+      <button class="btn btn-outline" onclick="prevQuestion()" ${currentQ === 0 ? 'disabled style="opacity:0.3"' : ''}>← Precedente</button>
+      ${answered !== null
+        ? (currentQ < 19
+          ? `<button class="btn" onclick="nextQuestion()">Successiva →</button>`
+          : `<button class="btn" onclick="showResult()">Vedi risultati ✦</button>`)
+        : `<div style="color:var(--text-dim);font-size:0.9rem;">Scegli una risposta</div>`
+      }
+    </div>
+  `;
+}
+
+function selectAnswer(i) {
+  if (answers[currentQ] !== null) return;
+  answers[currentQ] = i;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentQ < 19) { currentQ++; renderQuestion(); }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+function showResult() {
+  const score = answers.reduce((acc, a, i) => acc + (a === questions[i].ans ? 1 : 0), 0);
+  finished = true;
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('progressText').textContent = '20 / 20';
+
+  const msgs = [
+    [0, 7, "Galileo diceva che bisogna osservare il mondo prima di giudicarlo. Riparti dall'osservazione — e rileggi il materiale!"],
+    [8, 13, "Un buon inizio! Conosci le basi di Galileo, ma ci sono ancora zone d'ombra da illuminare."],
+    [14, 17, "Ottimo lavoro! Hai una conoscenza solida — quasi come il perspicil di Galileo, vedi lontano."],
+    [18, 20, "Eccellente! Galileo sarebbe orgoglioso. Hai la precisione di uno scienziato e la cultura di un letterato."]
+  ];
+
+  let msg = msgs[0][2];
+  for (const [lo, hi, m] of msgs) { if (score >= lo && score <= hi) { msg = m; break; } }
+
+  const dots = answers.map((a, i) =>
+    `<div class="score-dot ${a === questions[i].ans ? 'correct' : 'wrong'}" title="Q${i+1}: ${a === questions[i].ans ? '✓' : '✗'}"></div>`
+  ).join('');
+
+  document.getElementById('quizContent').innerHTML = `
+    <div class="quiz-result">
+      <div class="score-big">${score}<span style="font-size:2rem;color:var(--text-dim)">/20</span></div>
+      <div class="score-label">${score * 5}% — ${score >= 18 ? 'Eccellente' : score >= 14 ? 'Ottimo' : score >= 8 ? 'Sufficiente' : 'Insufficiente'}</div>
+      <div class="score-bar">${dots}</div>
+      <div class="result-msg">"${msg}"</div>
+      <button class="btn" onclick="resetQuiz()">Ricomincia il quiz</button>
+    </div>
+  `;
+}
+
+function resetQuiz() {
+  currentQ = 0;
+  answers = new Array(20).fill(null);
+  finished = false;
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('progressText').textContent = '0 / 20';
+  renderQuestion();
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
